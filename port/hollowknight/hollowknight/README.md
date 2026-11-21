@@ -5,8 +5,8 @@
 Thanks to Team Cherry for creating Hollow Knight!
 
 Hollow Knight runs on Unity's own Android player, run natively on the handheld's Linux by
-[portmaster-unity](https://github.com/wild1walker/portmaster-unity)'s `ua_host` (the 32-bit player, or
-the 64-bit one where the system has no 32-bit libraries). No game files come
+[portmaster-unity](https://github.com/wild1walker/portmaster-unity)'s `ua_host` (Unity's 64-bit player: the
+port is 64-bit only). No game files come
 with this port: you provide your own copy, and the first launch builds the game from it on the
 handheld.
 
@@ -17,12 +17,9 @@ handheld.
 - Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; the setup removes them once the game is built); nothing is downloaded, no Wi-Fi.
 - About 15.5 GB free on the card during the setup when you start from GOG's installer (the setup
   checks it before unpacking), about 8 GB from the installed game folder, about 4 GB once it is done.
-- A handheld with a 64-bit (aarch64) system and GLES 3. With 32-bit (armhf) libraries beside it (Knulli
-  or muOS on Allwinner H700 handhelds, dArkOS on RK3326 ones) the port runs its 32-bit build; without them
-  (TrimUI handhelds, for one) its 64-bit build, in arm64/: Unity's 64-bit player with the game's code on
-  Unity's Mono, nothing compiled, nothing downloaded. `export HK_ROUTE=64` at the top of port.env picks the
-  64-bit build where both would run (before the first launch). Tested on an Anbernic RG34XX-SP (Knulli,
-  muOS) and a BattleXP G350 (dArkOS).
+- A handheld with a 64-bit (aarch64) system and GLES 3. The port is 64-bit only (no 32-bit libraries
+  needed): Unity's 64-bit player with the game's code on Unity's Mono, in arm64/, nothing compiled, nothing
+  downloaded. Tested on an Anbernic RG34XX-SP (Knulli, muOS) and a BattleXP G350 (dArkOS).
 
 ## Setting it up
 
@@ -40,14 +37,22 @@ handheld.
    are moved into the converted game), and deletes the archives or installers you put there once
    the game is built (`keep_installers=1` in `ports/hollowknight/setup.txt` keeps them).
 
-Saves and settings: `ports/hollowknight/data/`. PortMaster's exit hotkey quits. The game's options
+Saves and settings: `ports/hollowknight/arm64/data/`. PortMaster's exit hotkey quits. The game's options
 (the button letters, the picture, ...) are in `ports/hollowknight/port.env`; `log.txt` is the last
 run's log.
 
 **Updating:** install a newer release over this one, as you installed it: the game you
 already have keeps running as it was set up, saves untouched. What a newer setup does (code patches,
 smaller cinematics) reaches it when it is set up again: put your copy back in `ports/hollowknight/gamedata/`,
-delete `.setup_done` (`.setup_done64` for the 64-bit build) and launch.
+delete `.setup_done64` and launch.
+
+**Coming from a 32-bit install** (a game that a release up to 2026.11.19 set up on a handheld with 32-bit
+libraries: `.setup_done` is there, `.setup_done64` is not): install the new release over
+it, put your copy of the game in `ports/hollowknight/gamedata/` again (the first setup used it up) and launch.
+The 64-bit setup runs once, as on a first launch; without the game's files the launcher says that it needs
+them. Your saves are kept: the launcher copies them once from `data/` into `arm64/data/`. The 32-bit build's
+own files stay on the card (the launcher does not remove them). A 64-bit build that an earlier release set up
+goes on as it is.
 
 ## The picture
 
@@ -108,7 +113,7 @@ The picture is the same in every language. A game saved in Chinese, Japanese, Ko
 language chosen yet) keeps all of it loaded: Unity did not always load a font picture again for text already
 on screen (the start screen's notice showed white blocks in Korean). After switching to one of those languages
 in the game's options, start the game again. A game set up by an earlier release keeps the old way until it is set
-up again (the launcher reads `convert=lazy` in `.setup_done`).
+up again (the launcher reads `convert=lazy` in `.setup_done64`).
 
 Each room you visit also stays in memory: Hollow Knight gives back what earlier rooms loaded only after a
 death (or a dream gate, a boss sequence) or once Unity's own memory passes 2.1 - 2.5 GB, which a 1 GB
@@ -160,7 +165,7 @@ The buttons never move.
 ## Compile
 
 Nothing is compiled on the handheld: the setup builds the game from your copy with the tools in
-`setup/`. The port itself (`ua_host`, `ua_host64`, the setup's `pmu` and `asmpatch`) is built from
+`setup/`. The port itself (`ua_host`, the setup's `pmu` and `asmpatch`) is built from
 [portmaster-unity](https://github.com/wild1walker/portmaster-unity), and the release zip by
 `port/hollowknight/package.sh` in [portmaster-hollowknight](https://github.com/wild1walker/portmaster-hollowknight)
 (its README, "For developers").

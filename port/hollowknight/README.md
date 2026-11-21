@@ -4,11 +4,11 @@ Thanks to [Team Cherry](https://www.teamcherry.com.au/) for creating Hollow Knig
 
 This port does not include the game: you need Hollow Knight for Linux (Unity 6000.0.61f1): GOG's installer as downloaded (hollow_knight_*.sh, no renaming), or the game folder from GOG or Steam. Copy it into
 `ports/hollowknight/gamedata/`, then start Hollow Knight from the Ports menu. The first launch builds the
-game on the handheld from your copy (one to three hours, once). Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; the setup removes them once the game is built); nothing is downloaded, no Wi-Fi. It needs a handheld with a 64-bit ARM system and GLES 3: with 32-bit (armhf) libraries beside it the port runs its 32-bit build (e.g. Knulli on Allwinner H700 devices), without them its 64-bit build (no compile, nothing downloaded).
+game on the handheld from your copy (one to three hours, once). Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; the setup removes them once the game is built); nothing is downloaded, no Wi-Fi. It needs a handheld with a 64-bit ARM (aarch64) system and GLES 3; the port is 64-bit only (no 32-bit libraries needed, no compile). A game set up by an earlier release's 32-bit build is set up again from your copy (put it in `gamedata/` again; the saves are kept).
 
 The game runs on Unity's own Android player, through
-[portmaster-unity](https://github.com/wild1walker/portmaster-unity)'s `ua_host` (its android
-route). Saves and settings are in `ports/hollowknight/data/`; the game's options are in
+[portmaster-unity](https://github.com/wild1walker/portmaster-unity)'s `ua_host` (its mono-arm64
+route). Saves and settings are in `ports/hollowknight/arm64/data/`; the game's options are in
 `ports/hollowknight/port.env`. Tested on AmberELEC, dArkOS, muOS, Knulli and
 ROCKNIX.
 
@@ -54,7 +54,7 @@ The port folder is made by portmaster-unity's `pmunity port new` from the port's
 ```sh
 git clone --recurse-submodules https://github.com/wild1walker/portmaster-unity.git
 cd portmaster-unity
-runtime/build.sh                                            # ua_host, the 32-bit runtime (Docker)
+ARCH=arm64 runtime/build.sh                                 # ua_host, the 64-bit runtime (Docker)
 setup-rs/tools/build_pmu.sh tools/port/out/pmu               # the setup's tools, pmu, aarch64 (Docker)
 tools/asmpatch/build.sh                                     # asmpatch (.NET 8 SDK)
 python3 -m pip install -r convert/requirements.txt

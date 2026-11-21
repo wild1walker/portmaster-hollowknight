@@ -23,7 +23,7 @@ A port of **Hollow Knight** to Linux handhelds with [PortMaster](https://portmas
 
 | | |
 |---|---|
-| **A handheld** | One that runs PortMaster, with OpenGL ES 3 and a 64-bit ARM system. With 32-bit (armhf) libraries beside it (Knulli or muOS on Allwinner H700 handhelds, dArkOS on RK3326 ones) the port runs its 32-bit build; without them (TrimUI handhelds, for one), its 64-bit build (below, "The 64-bit build"). Tested on an Anbernic RG34XX-SP and a BattleXP G350 (1 GB of RAM or less each); handhelds with more get the same options (below, "The picture"). |
+| **A handheld** | One that runs PortMaster, with OpenGL ES 3 and a 64-bit ARM (aarch64) system. The port is 64-bit only: it needs no 32-bit (armhf) libraries (below, "64-bit only"). Tested on an Anbernic RG34XX-SP and a BattleXP G350 (1 GB of RAM or less each); handhelds with more get the same options (below, "The picture"). |
 | **The game** | Hollow Knight for **Linux**, from **GOG** (its `.sh` installer as downloaded, no need to rename it, or the installed game folder) or **Steam** (the Linux game folder: below). GOG's 1.5.12620 is the version tested here; testers report Steam's current Linux files working too (2026-11-09). Both are Unity 6000.0.61f1, which the setup checks. |
 | **Free space and time** | About 15.5 GB free on the card when you start from GOG's installer (the setup checks this before unpacking it), about 8 GB from the installed game folder, about 4 GB once it is done. The setup runs once, on the first launch: about 45 minutes on an RG34XX-SP with Knulli (2026-11-02), plus about ten minutes for the cinematics on handhelds whose video engine the port cannot use (below). |
 
@@ -35,19 +35,25 @@ in Steam's folder under `steamapps/content/app_367520/depot_367523`). Copy every
 `ports/hollowknight/gamedata/`. On Linux or a Steam Deck, install the game and copy its folder
 (`steamapps/common/Hollow Knight`) instead. The Mac and Windows versions are not used.
 
-## The 64-bit build
+## 64-bit only
 
-Firmwares without 32-bit (armhf) libraries, TrimUI handhelds for one, get a 64-bit build of the same game:
-Unity's 64-bit player, with the game's own code run by Unity's Mono for 64-bit ARM, which the release ships.
-Nothing is compiled on the handheld and nothing is downloaded. The setup is the 32-bit one's (the same
-question, the same conversion of your copy), and the game goes into `ports/hollowknight/arm64/`. The launcher
-picks the build by itself. On a handheld that has both, `export HK_ROUTE=64` at the top of
-`ports/hollowknight/port.env` before the first launch picks the 64-bit one; a game already set up keeps its build.
+The port is 64-bit (aarch64) only: Unity's 64-bit player, with the game's own code run by Unity's Mono for
+64-bit ARM, which the release ships. Releases up to 2026.11.19 also had a 32-bit build, for systems with
+32-bit (armhf) libraries; it is gone, and the port needs nothing 32-bit any more. Nothing is compiled on the
+handheld and nothing is downloaded. The game goes into `ports/hollowknight/arm64/` (the saves:
+`ports/hollowknight/arm64/data/`).
 
-Tested 2026-11-09: the whole 64-bit setup on a 64-bit-only system with 1 GB of memory and no network (an arm64
-container on a PC, through the port's own launcher: 14 minutes there), then the game on an RG34XX-SP with muOS:
-Greenpath, walking and fighting, 49.7 fps (the 32-bit build there: 50.0), at least 189 MB of memory free. Not
-yet run on a TrimUI handheld itself.
+**Coming from a 32-bit install** (a game that a release up to 2026.11.19 set up on a handheld with 32-bit
+libraries: `ports/hollowknight/.setup_done` is there, `.setup_done64` is not): install the new release over
+it, put your copy of the game in `ports/hollowknight/gamedata/` again (the first setup used it up) and launch.
+The 64-bit setup runs once, as on a first launch; without the game's files the launcher says that it needs
+them. Your saves are kept: the launcher copies them once from `data/` into `arm64/data/`. The 32-bit build's
+own files stay on the card (the launcher does not remove them). A 64-bit build that an earlier release set up
+goes on as it is.
+
+Tested 2026-11-21: set up from the game's files on an RG34XX-SP with Knulli in 40 minutes (1857 MB installed), then
+played from a test save: 59.4 fps on average there, 60.0 with muOS, the game holding about 563 MB. Not yet run
+on a TrimUI handheld itself.
 
 ## Status
 
@@ -94,7 +100,7 @@ the G350: 17.5 -> 30 - 33 fps. Nothing changes on the RG34XX-SP, which has no us
 **Updating:** install a newer release over the old one, as you installed the first: the game you
 already have keeps running as it was set up, saves untouched. What a newer setup does (code patches,
 smaller cinematics) reaches it when it is set up again: put your copy back in `ports/hollowknight/gamedata/`,
-delete `.setup_done` (`.setup_done64` for the 64-bit build) and launch.
+delete `.setup_done64` and launch. (A 32-bit install: above, "64-bit only".)
 
 ## The picture
 
@@ -129,8 +135,8 @@ memory in City of Tears before this. Measured on an RG34XX-SP with muOS in City 
 663 -> 597 MB, the same frame rate, the same picture side by side. A game set up by an earlier release
 keeps its textures and sounds as they were (the setup no longer has your copy's originals): to get
 these, unzip the release over your ports folder again (the setup's files and donors go when a setup is
-done), put your copy in `ports/hollowknight/gamedata/` again and delete `ports/hollowknight/.setup_done`
-(`.setup_done64` for the 64-bit build); the next launch sets the game up again and your saves stay. Building the port yourself,
+done), put your copy in `ports/hollowknight/gamedata/` again and delete `ports/hollowknight/.setup_done64`;
+the next launch sets the game up again and your saves stay. Building the port yourself,
 `[convert.textures] scale = 1.0` and `block = [4, 4]` in `port.toml` keep the textures full size.
 
 And it makes the cinematics smaller: 960x540 instead of 1920x1080, which looks the same on these
@@ -187,7 +193,7 @@ The picture is the same in every language. A game saved in Chinese, Japanese, Ko
 language chosen yet) keeps all of it loaded: Unity did not always load a font picture again for text already
 on screen (the start screen's notice showed white blocks in Korean). After switching to one of those languages
 in the game's options, start the game again. A game set up by an earlier release keeps the old way until it is set
-up again (the launcher reads `convert=lazy` in `.setup_done`).
+up again (the launcher reads `convert=lazy` in `.setup_done64`).
 
 Each room you visit also stays in memory: Hollow Knight gives back what earlier rooms loaded only after a
 death (or a dream gate, a boss sequence) or once Unity's own memory passes 2.1 - 2.5 GB, which a 1 GB
@@ -255,7 +261,7 @@ Please don't attach game files, and don't ask for them. Logs from the port are f
 
 The port is made with [portmaster-unity](https://github.com/wild1walker/portmaster-unity):
 `port/hollowknight/port.toml` holds its settings, and everything else in `port/hollowknight/` was
-first generated from it by `pmunity port new`. The launcher (`Hollow Knight.sh`) and `setup/patchscript64`
+first generated from it by `pmunity port new`. The launcher (`Hollow Knight.sh`) and `setup/patchscript`
 are kept by hand since; regenerate into a scratch folder and copy only `port.env`,
 `setup/convert.json` and `port.build.json` back:
 
