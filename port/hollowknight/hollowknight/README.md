@@ -21,7 +21,8 @@ handheld.
   or muOS on Allwinner H700 handhelds, dArkOS on RK3326 ones) the port runs its 32-bit build; without them
   (TrimUI handhelds, for one) its 64-bit build, in arm64/: Unity's 64-bit player with the game's code on
   Unity's Mono, nothing compiled, nothing downloaded. `export HK_ROUTE=64` at the top of port.env picks the
-  64-bit build where both would run (before the first launch). Tested on an Anbernic RG34XX-SP (Knulli,
+  64-bit build where both would run: before the first launch, or later with your copy put back in
+  gamedata/ (set up beside the other, with saves of its own in arm64/data). Tested on an Anbernic RG34XX-SP (Knulli,
   muOS) and a BattleXP G350 (dArkOS).
 
 ## Setting it up
@@ -167,6 +168,6 @@ Nothing is compiled on the handheld: the setup builds the game from your copy wi
 
 ## Licences
 
-The port's code is MIT (`licenses/`). The setup tools are removed when the setup is done; their
-licences are in `licenses/` too. Unity is a trademark of Unity Technologies; this port is not
+The port's code is MIT (`licenses/`). The setup tools stay in `setup/` after the setup (setting the
+game up again uses them); their licences are in `licenses/` too. Unity is a trademark of Unity Technologies; this port is not
 affiliated with Unity Technologies or the game's makers.

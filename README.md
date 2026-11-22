@@ -42,7 +42,9 @@ Unity's 64-bit player, with the game's own code run by Unity's Mono for 64-bit A
 Nothing is compiled on the handheld and nothing is downloaded. The setup is the 32-bit one's (the same
 question, the same conversion of your copy), and the game goes into `ports/hollowknight/arm64/`. The launcher
 picks the build by itself. On a handheld that has both, `export HK_ROUTE=64` at the top of
-`ports/hollowknight/port.env` before the first launch picks the 64-bit one; a game already set up keeps its build.
+`ports/hollowknight/port.env` picks the 64-bit one: before the first launch, or later with your copy put
+back in `ports/hollowknight/gamedata/` (the 64-bit build is then set up beside the other, with saves of
+its own in `arm64/data`).
 
 Tested 2026-11-09: the whole 64-bit setup on a 64-bit-only system with 1 GB of memory and no network (an arm64
 container on a PC, through the port's own launcher: 14 minutes there), then the game on an RG34XX-SP with muOS:
@@ -128,8 +130,7 @@ memory while the game runs (up to about 126 MB), and with no swap the game ran a
 memory in City of Tears before this. Measured on an RG34XX-SP with muOS in City of Tears: the game
 663 -> 597 MB, the same frame rate, the same picture side by side. A game set up by an earlier release
 keeps its textures and sounds as they were (the setup no longer has your copy's originals): to get
-these, unzip the release over your ports folder again (the setup's files and donors go when a setup is
-done), put your copy in `ports/hollowknight/gamedata/` again and delete `ports/hollowknight/.setup_done`
+these, unzip the release over your ports folder again, put your copy in `ports/hollowknight/gamedata/` again and delete `ports/hollowknight/.setup_done`
 (`.setup_done64` for the 64-bit build); the next launch sets the game up again and your saves stay. Building the port yourself,
 `[convert.textures] scale = 1.0` and `block = [4, 4]` in `port.toml` keep the textures full size.
 
