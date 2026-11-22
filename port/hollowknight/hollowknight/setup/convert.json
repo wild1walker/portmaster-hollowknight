@@ -17,7 +17,7 @@
  },
  "audio": {
   "pcm_budget_mb": 36,
-  "lowmem_pcm_budget_mb": 16
+  "lowmem_pcm_budget_mb": 36
  },
  "textures": {
   "scale": 0.375,

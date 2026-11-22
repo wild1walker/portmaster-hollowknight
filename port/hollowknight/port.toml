@@ -68,12 +68,16 @@ grab_fetch = "always"
 # (16 by default): FMOD's mixer 56 -> 47 % of a core, memory as before (docs/profiling.md)
 [convert.audio]
 pcm_budget_mb = 36
-# on handhelds with 1 GB of RAM or less (pmu's lowmem_pcm_budget_mb, ram_mb 1024) 16 MiB a scene: dArkOS keeps
-# EmulationStation in memory while a port runs (64 - 126 MB on the G350, no swap), and with the 36 MiB budget City
-# of Tears ran a G350 out of memory. muOS RG34XX-SP, City of Tears, with the textures below: the game 663 -> 597 MB, the lowest
-# available 266 -> 332 MB, 56.0 -> 56.3 fps; FMOD decodes the long clips as they play (a little more CPU).
-# A memory cut, not a speedup: handhelds with more RAM keep the 36 MiB, the lighter one for the CPU.
-lowmem_pcm_budget_mb = 16
+# on handhelds with 1 GB of RAM or less (pmu's lowmem_pcm_budget_mb, ram_mb 1024) the same 36 MiB since the port is
+# 64-bit only (2026-11-21). The 32-bit build had 16 MiB there: dArkOS keeps EmulationStation in memory while a port
+# runs (64 - 126 MB on the G350, no swap), and with the 36 MiB budget City of Tears ran a G350 out of memory
+# (2026-11-09, textures at 0.5). The 64-bit build with 36 MiB, launched by EmulationStation on the G350, leaves what
+# the 32-bit build left with 16 (lowest MemAvailable, MB, 32-bit at 16 / 64-bit at 16 / 64-bit at 36: King's Pass
+# 206 / 230 / 208, City of Tears 209 - 223 / 245 / 218 - 221, Hall of Gods 201 / 208 / 207, a Crossroads bench
+# 221 / 253 / 233, a 24-room tour 168 - 173 / 189 / 162 - 166), and FMOD's mixer takes 3 - 6 points of a core less
+# than at 16 (King's Pass 43 -> 40 %, the bench 56 -> 49 %); the frame rates are the same (portmaster-unity
+# docs/arm64.md).
+lowmem_pcm_budget_mb = 36
 # textures at 0.375 of their size on every handheld (until 2026.11.12 only where it had 1 GB of RAM or less,
 # lowmem_scale; full size elsewhere): the game draws its world at 540x360 (480x360 on 4:3) everywhere, and
 # Hallownest's art, made for 1080p, still has about a texel for each pixel of it (405 lines for 360). Text atlases
