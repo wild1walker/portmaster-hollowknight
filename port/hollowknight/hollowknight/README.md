@@ -155,7 +155,9 @@ handhelds (B at the bottom, A on the right), with the game's own Switch button p
 These are Hollow Knight's own default controls; its Options, Controller changes them. A handheld
 printed like an Xbox pad (A at the bottom): the setup asks which letters your buttons have; to change
 it later, put `xbox` (or `nintendo`) in `buttons.txt`, and the prompts show the game's Xbox buttons.
-The buttons never move.
+The buttons never move. On muOS its button layout decides: with Retro, its default, the buttons go by
+their letters (A, on the right, jumps and confirms), with Modern by position; the prompts show the
+printed letters with both.
 
 ## Compile
 
