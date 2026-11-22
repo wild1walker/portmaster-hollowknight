@@ -239,10 +239,9 @@ Handheld printed like an Xbox pad (A at the bottom)? The setup asks which letter
 (from 2026.11.09.4); to change it later, put `xbox` or `nintendo` in `ports/hollowknight/buttons.txt`:
 with `xbox` the prompts show the game's Xbox buttons. The buttons themselves never move.
 
-**muOS** has two button layouts of its own. With **Modern** the table above applies. With **Retro**,
-muOS's default, the buttons go by their letters, as in muOS's menus: **A** (right) jumps and
-confirms, **B** (bottom) focuses and goes back, **X** (top) attacks, **Y** (left) is the Dream Nail.
-The launcher sees which layout muOS uses and the prompts show the printed letters with both.
+On **muOS** this holds with both of its button layouts. Its default, **Retro**, hands games the
+buttons by their printed letters (A, on the right, would jump); the launcher swaps A/B and X/Y back
+for the game, so the bottom button jumps there too and the prompts name it as above.
 
 Test releases up to 2026.11.08.2 named the pad as a Switch Pro Controller, and the game took its
 buttons by their letters (the right button jumped and confirmed). From 2026.11.08.3 they work as
