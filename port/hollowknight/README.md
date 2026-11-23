@@ -4,7 +4,7 @@ Thanks to [Team Cherry](https://www.teamcherry.com.au/) for creating Hollow Knig
 
 This port does not include the game: you need Hollow Knight for Linux (Unity 6000.0.61f1): GOG's installer as downloaded (hollow_knight_*.sh, no renaming), or the game folder from GOG or Steam. Copy it into
 `ports/hollowknight/gamedata/`, then start Hollow Knight from the Ports menu. The first launch builds the
-game on the handheld from your copy (one to three hours, once). Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; the setup removes them once the game is built); nothing is downloaded, no Wi-Fi. It needs a handheld with a 64-bit ARM (aarch64) system and GLES 3; the port is 64-bit only (no 32-bit libraries needed, no compile). A game set up by an earlier release's 32-bit build is set up again from your copy (put it in `gamedata/` again; the saves are kept).
+game on the handheld from your copy (one to three hours, once). Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; they stay on the card for a later setup); nothing is downloaded, no Wi-Fi. It needs a handheld with a 64-bit ARM (aarch64) system and GLES 3; the port is 64-bit only (no 32-bit libraries needed, no compile). A game set up by an earlier release's 32-bit build is set up again from your copy (put it in `gamedata/` again; the saves are kept).
 
 The game runs on Unity's own Android player, through
 [portmaster-unity](https://github.com/wild1walker/portmaster-unity)'s `ua_host` (its mono-arm64
@@ -29,7 +29,10 @@ export ASMPATCH_HK_BLUR=off,hide
 
 The buttons work by position (the bottom one jumps and confirms); the prompts show the letters
 printed on the handheld (B at the bottom, A on the right); the setup asks, and `xbox` in `buttons.txt`
-shows the game's Xbox buttons instead, for handhelds printed like an Xbox pad.
+shows the game's Xbox buttons instead, for handhelds printed like an Xbox pad. On muOS its button
+layout decides, as for its other ports: with Retro, its default, the buttons go by their letters (A,
+on the right, jumps and confirms), with Modern by position; the prompts show the printed letters with
+both.
 
 | Button | Action |
 |--|--|

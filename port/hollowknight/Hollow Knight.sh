@@ -1,5 +1,4 @@
 #!/bin/bash
-# PORTMASTER: hollowknight.zip, Hollow Knight.sh
 
 XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
 
@@ -18,24 +17,20 @@ source $controlfolder/control.txt
 get_controls
 
 GAMEDIR="/$directory/ports/hollowknight"
-cd "$GAMEDIR" || exit 1
+cd $GAMEDIR
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
-# The game runs on Unity's 64-bit (arm64) player, the game's own code on Unity's Mono for aarch64 (the release
-# ships nothing for armhf); its build is in arm64/ (.setup_done64), as when releases had a 32-bit build beside it.
+# 64-bit only: Unity's arm64 player with the game's code on Unity's Mono; the build is in arm64/ (.setup_done64)
 echo "$CFW_NAME, $DEVICE_NAME, ${DISPLAY_WIDTH}x${DISPLAY_HEIGHT}, $(uname -m)"
 if [ "$(uname -m)" != aarch64 ]; then
-  pm_message "Hollow Knight needs a 64-bit ARM (aarch64) system (this one: $(uname -m))."
-  sleep 8
+  pm_show_error "Hollow Knight needs a 64-bit ARM (aarch64) system (this one: $(uname -m))." --title "64-bit system needed"
   pm_finish
   exit 1
 fi
 READY=.setup_done64; GAME="$GAMEDIR/arm64"
-# what an earlier release with both builds left of its own: its 64-bit runtime and decoder by their old names
-rm -rf ua_host64 pmhwdec64
+rm -rf ua_host64 pmhwdec64 hollowknight.ini   # an earlier release's files this one has under other names, or not at all
 
-# Rockchip vendor kernels (dArkOS, ArkOS) keep the video decoder root-only: open it to the video group
-# for the game's videos (pmhwdec/) and put it back when the game ends.
+# Rockchip vendor kernels keep the video decoder root-only: open to the video group while the game runs
 nodes=()
 for n in /dev/vpu_service /dev/hevc_service; do
   [ -e "$n" ] && ! { [ -r "$n" ] && [ -w "$n" ]; } || continue
@@ -53,21 +48,20 @@ if [ ! -f "$READY" ]; then
     source "$controlfolder/utils/patcher.txt"
     cd "$GAMEDIR"
   fi
-  if [ ! -f "$READY" ] && [ -f .setup_done ]; then   # (an earlier release's 32-bit build: this one is 64-bit only)
-    pm_message "This Hollow Knight release runs the 64-bit build only, which is set up once from your copy of the game: put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata again and launch again. Your saves are kept (log: ports/hollowknight/patchlog.txt)."
-    sleep 10
-    pm_finish
-    exit 1
-  elif [ ! -f "$READY" ]; then
-    pm_message "Hollow Knight is not set up yet. Put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata and launch again; a setup that stopped goes on from there (log: ports/hollowknight/patchlog.txt)."
-    sleep 8
+  if [ ! -f "$READY" ]; then
+    if [ ! -f setup/patchscript ]; then
+      pm_show_error "Hollow Knight's setup files are missing. Install the port again from PortMaster, put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata and launch again." --title "Setup needed"
+    elif [ -f .setup_done ]; then   # an earlier release's 32-bit build: this release cannot run it
+      pm_show_error "This release of Hollow Knight is 64-bit only, and the game on this card was set up for the 32-bit build. Put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata again and launch again: the setup runs once more (one to three hours). Your saves are kept (log: ports/hollowknight/patchlog.txt)." --title "Setup needed again"
+    else
+      pm_show_error "Hollow Knight is not set up yet. Put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata and launch again. A setup that stopped continues from there (log: ports/hollowknight/patchlog.txt)." --title "Setup needed"
+    fi
     pm_finish
     exit 1
   fi
 fi
-rm -rf setup donor gamedata/.setup gamedata/.setup64   # the setup's files, not needed to play
-# the saves of an earlier release's 32-bit build (data/: files/, shared_prefs/, external/; the same game
-# package, so the same names), once, where the 64-bit build has none yet
+rm -rf gamedata/.setup gamedata/.setup64   # a finished setup's work folders
+# an earlier release's 32-bit build: its saves (data/) go to the 64-bit build once, where it has none yet
 if [ -d data ] && [ ! -d arm64/data ]; then
   mkdir -p arm64/data
   for d in files shared_prefs external; do
@@ -80,11 +74,12 @@ export UA_FPS=10   # a frame-rate line every 10 s in log.txt
 # the setup's answers (aspect.txt: fill or bars; buttons.txt: nintendo or xbox prompts)
 case "$(cat aspect.txt 2>/dev/null)" in fill) export ASMPATCH_HK_ASPECT=fill ;; bars) export ASMPATCH_HK_ASPECT= ;; esac
 case "$(cat buttons.txt 2>/dev/null)" in nintendo) export UA_PAD_LETTERS=nintendo ;; xbox) export UA_PAD_LETTERS=xbox ;; esac
+# muOS's Retro layout (its default) sends the buttons by their printed letters: the game's own letters match them
+[ "$CFW_NAME" = muOS ] && case "$(readlink "$SDL_GAMECONTROLLERCONFIG_FILE" 2>/dev/null)" in *retro.txt) export UA_PAD_LETTERS=xbox ;; esac
 # settings that need a code patch or step of the setup stay off without it (the setup lists them in $READY)
 grep -qs hk-render-size "$READY" || export UA_RENDER_SIZE_VAR=
 grep -qs "convert=lazy" "$READY" || export UA_UNLOAD_ASSETS=
-# port.env gives back the other languages' fonts after the start, not for a game saved in (or not yet
-# set to) a language that uses them
+# port.env gives the other languages' fonts back after the start, unless the game uses them (or has no language yet)
 case "$(awk -F'\t' '$1 == "s" && $2 == "M2H_lastLanguage" { print $3 }' \
          "$GAME/data/shared_prefs/com.pmunity.hollowknight.v2.playerprefs.prefs" 2>/dev/null | tail -n 1)" in
   ""|JA|KO|ZH|ZH_TW|RU) export UA_UNLOAD_ASSETS= ;;
@@ -97,7 +92,7 @@ if [ "${ANALOG_STICKS:-2}" = 0 ]; then
 fi
 chmod +x ua_host pmhwdec/pmhwdec-cedard 2>/dev/null
 
-$GPTOKEYB2 ua_host -c "$GAMEDIR/hollowknight.ini" &   # exit hotkey only: the game reads the pad itself
+$GPTOKEYB2 ua_host &   # exit hotkey only: the game reads the pad itself
 pm_platform_helper "$GAMEDIR/ua_host"
 
 ./ua_host "$GAME"

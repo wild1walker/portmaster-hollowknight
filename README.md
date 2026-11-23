@@ -134,8 +134,7 @@ memory while the game runs (up to about 126 MB), and with no swap the game ran a
 memory in City of Tears before this. Measured on an RG34XX-SP with muOS in City of Tears: the game
 663 -> 597 MB, the same frame rate, the same picture side by side. A game set up by an earlier release
 keeps its textures and sounds as they were (the setup no longer has your copy's originals): to get
-these, unzip the release over your ports folder again (the setup's files and donors go when a setup is
-done), put your copy in `ports/hollowknight/gamedata/` again and delete `ports/hollowknight/.setup_done64`;
+these, install the release over your ports folder again, put your copy in `ports/hollowknight/gamedata/` again and delete `ports/hollowknight/.setup_done64`;
 the next launch sets the game up again and your saves stay. Building the port yourself,
 `[convert.textures] scale = 1.0` and `block = [4, 4]` in `port.toml` keep the textures full size.
 
@@ -244,6 +243,12 @@ These are Hollow Knight's own default controls; the game's **Options, Controller
 Handheld printed like an Xbox pad (A at the bottom)? The setup asks which letters your buttons have
 (from 2026.11.09.4); to change it later, put `xbox` or `nintendo` in `ports/hollowknight/buttons.txt`:
 with `xbox` the prompts show the game's Xbox buttons. The buttons themselves never move.
+
+**muOS** has two button layouts of its own, and the port follows the one you use, as muOS's other
+ports do. With **Modern** the table above applies. With **Retro**, muOS's default, the buttons go by
+their letters, as in muOS's menus: **A** (right) jumps and confirms, **B** (bottom) focuses and goes
+back, **X** (top) attacks, **Y** (left) is the Dream Nail. The prompts show the printed letters with
+both.
 
 Test releases up to 2026.11.08.2 named the pad as a Switch Pro Controller, and the game took its
 buttons by their letters (the right button jumped and confirmed). From 2026.11.08.3 they work as

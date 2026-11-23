@@ -14,7 +14,7 @@ handheld.
 
 - **Hollow Knight for Linux (Unity 6000.0.61f1): GOG's installer as downloaded (hollow_knight_*.sh, no renaming), or the game folder from GOG or Steam.** The setup checks the Unity version it was built with (this port is made
   for 6000.0.61f1).
-- Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; the setup removes them once the game is built); nothing is downloaded, no Wi-Fi.
+- Unity's Android player comes with the port (`donor/`: small games built with Unity for it, whose APKs carry the player; they stay on the card for a later setup); nothing is downloaded, no Wi-Fi.
 - About 15.5 GB free on the card during the setup when you start from GOG's installer (the setup
   checks it before unpacking), about 8 GB from the installed game folder, about 4 GB once it is done.
 - A handheld with a 64-bit (aarch64) system and GLES 3. The port is 64-bit only (no 32-bit libraries
@@ -160,7 +160,9 @@ handhelds (B at the bottom, A on the right), with the game's own Switch button p
 These are Hollow Knight's own default controls; its Options, Controller changes them. A handheld
 printed like an Xbox pad (A at the bottom): the setup asks which letters your buttons have; to change
 it later, put `xbox` (or `nintendo`) in `buttons.txt`, and the prompts show the game's Xbox buttons.
-The buttons never move.
+The buttons never move. On muOS its button layout decides: with Retro, its default, the buttons go by
+their letters (A, on the right, jumps and confirms), with Modern by position; the prompts show the
+printed letters with both.
 
 ## Compile
 
@@ -172,6 +174,6 @@ Nothing is compiled on the handheld: the setup builds the game from your copy wi
 
 ## Licences
 
-The port's code is MIT (`licenses/`). The setup tools are removed when the setup is done; their
-licences are in `licenses/` too. Unity is a trademark of Unity Technologies; this port is not
+The port's code is MIT (`licenses/`). The setup tools stay in `setup/` after the setup (setting the
+game up again uses them); their licences are in `licenses/` too. Unity is a trademark of Unity Technologies; this port is not
 affiliated with Unity Technologies or the game's makers.
