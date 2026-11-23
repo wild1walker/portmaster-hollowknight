@@ -38,8 +38,15 @@ for n in /dev/vpu_service /dev/hevc_service; do
 done
 trap 'for e in "${nodes[@]}"; do o=${e#*:}; $ESUDO chown "${o%:*}" "${e%%:*}"; $ESUDO chmod "${o##*:}" "${e%%:*}"; done; pm_message_end' EXIT
 
+# An earlier release's 32-bit build (.setup_done), which this release cannot run: its game files (about 1.9 GB) go when
+# the 64-bit setup has the game's files to start from, so the setup has their room; its saves (data/) stay
+old32() {
+  rm -rf HollowKnight.apk main.1.com.pmunity.hollowknight.obb lib assets Game_Data android_package.json plugins.map goggame-*.info
+  echo "the 32-bit build's game files removed (its saves stay in data/)"
+}
 # First launch: the setup builds the game from the player's copy in gamedata/ (PortMaster's patcher)
 if [ ! -f "$READY" ]; then
+  [ -f .setup_done ] && [ -f HollowKnight.apk ] && [ -n "$(ls -A gamedata 2>/dev/null | grep -vx -e PUT_GAME_FILES_HERE.txt -e .setup64)" ] && old32
   if [ -f setup/patchscript ]; then
     export GAMEDIR DEVICE_ARCH controlfolder
     export PATCHER_FILE="$GAMEDIR/setup/patchscript" PATCHER_GAME="Hollow Knight" PATCHER_TIME="one to three hours, once"
@@ -51,7 +58,7 @@ if [ ! -f "$READY" ]; then
   if [ ! -f "$READY" ]; then
     if [ ! -f setup/patchscript ]; then
       pm_show_error "Hollow Knight's setup files are missing. Install the port again from PortMaster, put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata and launch again." --title "Setup needed"
-    elif [ -f .setup_done ]; then   # an earlier release's 32-bit build: this release cannot run it
+    elif [ -f .setup_done ] && [ ! -f gamedata/.setup64/.data ]; then   # an earlier release's 32-bit build, and the setup found no game
       pm_show_error "This release of Hollow Knight is 64-bit only, and the game on this card was set up for the 32-bit build. Put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata again and launch again: the setup runs once more (one to three hours). Your saves are kept (log: ports/hollowknight/patchlog.txt)." --title "Setup needed again"
     else
       pm_show_error "Hollow Knight is not set up yet. Put GOG's Linux installer, or the game folder from GOG or Steam, in ports/hollowknight/gamedata and launch again. A setup that stopped continues from there (log: ports/hollowknight/patchlog.txt)." --title "Setup needed"
@@ -68,6 +75,7 @@ if [ -d data ] && [ ! -d arm64/data ]; then
     [ -d "data/$d" ] && cp -a "data/$d" arm64/data/ && echo "the 32-bit build's saves: data/$d copied to arm64/data/"
   done
 fi
+[ -f .setup_done ] && [ -d arm64/data ] && old32 && rm -f .setup_done   # (if the setup did not: no game files were in gamedata/)
 
 export SDL_GAMECONTROLLERCONFIG="${SDL_GAMECONTROLLERCONFIG:-$sdl_controllerconfig}"
 export UA_FPS=10   # a frame-rate line every 10 s in log.txt

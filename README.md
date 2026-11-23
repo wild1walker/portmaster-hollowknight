@@ -46,10 +46,21 @@ handheld and nothing is downloaded. The game goes into `ports/hollowknight/arm64
 **Coming from a 32-bit install** (a game that a release up to 2026.11.19 set up on a handheld with 32-bit
 libraries: `ports/hollowknight/.setup_done` is there, `.setup_done64` is not): install the new release over
 it, put your copy of the game in `ports/hollowknight/gamedata/` again (the first setup used it up) and launch.
-The 64-bit setup runs once, as on a first launch; without the game's files the launcher says that it needs
-them. Your saves are kept: the launcher copies them once from `data/` into `arm64/data/`. The 32-bit build's
-own files stay on the card (the launcher does not remove them). A 64-bit build that an earlier release set up
-goes on as it is.
+The 64-bit setup runs once, as on a first launch (the same questions, the same time); without the game's
+files the launcher says that it needs them. With them there, the launcher first removes the 32-bit build's
+game files, which this release cannot run (about 1.9 GB: `HollowKnight.apk`, `lib/`, `assets/`,
+`Game_Data/`), so the card needs no more room than a first setup. Your saves are kept: `data/`, the 32-bit
+build's saves, stays where it is, and when the 64-bit game first starts the launcher copies them once into
+`arm64/data/`. Your own lines in `port.env` go with any new release (the zip brings its own). A 64-bit build
+that an earlier release set up goes on as it is.
+
+Tested 2026-11-22 on a BattleXP G350 (dArkOS, started from its menu): release 2026.11.19 set up there (the
+32-bit build: 54 minutes, 1884 MB) and played from a save in City of Tears, then this release installed
+over it. A launch without the game's files shows the setup's "Put Hollow Knight for Linux ... in
+ports/hollowknight/gamedata" and then "This release of Hollow Knight is 64-bit only ... Your saves are
+kept". With the game's files in `gamedata/` again the 64-bit setup took 54 minutes (1949 MB), the save and
+the settings came over byte for byte, and the same save played at 37 fps there (the 32-bit build: 39), the
+game holding 599 MB.
 
 Tested 2026-11-21: set up from the game's files on an RG34XX-SP with Knulli in 40 minutes (1857 MB installed), then
 played from a test save: 59.4 fps on average there, 60.0 with muOS, the game holding about 563 MB. Not yet run

@@ -49,10 +49,13 @@ delete `.setup_done64` and launch.
 **Coming from a 32-bit install** (a game that a release up to 2026.11.19 set up on a handheld with 32-bit
 libraries: `.setup_done` is there, `.setup_done64` is not): install the new release over
 it, put your copy of the game in `ports/hollowknight/gamedata/` again (the first setup used it up) and launch.
-The 64-bit setup runs once, as on a first launch; without the game's files the launcher says that it needs
-them. Your saves are kept: the launcher copies them once from `data/` into `arm64/data/`. The 32-bit build's
-own files stay on the card (the launcher does not remove them). A 64-bit build that an earlier release set up
-goes on as it is.
+The 64-bit setup runs once, as on a first launch (the same questions, the same time); without the game's
+files the launcher says that it needs them. With them there, the launcher first removes the 32-bit build's
+game files, which this release cannot run (about 1.9 GB: `HollowKnight.apk`, `lib/`, `assets/`,
+`Game_Data/`), so the card needs no more room than a first setup. Your saves are kept: `data/`, the 32-bit
+build's saves, stays where it is, and when the 64-bit game first starts the launcher copies them once into
+`arm64/data/`. Your own lines in `port.env` go with any new release (the zip brings its own). A 64-bit build
+that an earlier release set up goes on as it is.
 
 ## The picture
 

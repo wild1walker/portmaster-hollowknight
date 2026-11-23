@@ -22,7 +22,13 @@
 # Settings: setup/setup.env (from port.toml). Every step can be interrupted (battery, power button):
 # the next launch continues where it stopped. Log: ports/<port>/patchlog.txt.
 # PortMaster's patcher protocol: a line "PATCH_FAIL_MSG:<text>" says why the setup failed.
-S="${GAMEDIR:?}/setup"; GD="$GAMEDIR/gamedata"; W="$GD/.setup64"; I="$GAMEDIR/arm64"
+# Paths relative to the port folder (GAMEDIR=.): on some kernels (Knulli on Allwinner A133P) a freed page
+# that starts with an absolute path on the card (pipes leave them) can deadlock its FUSE driver. The script
+# runs on by its relative name (bash starts its error messages with it), under its own process name
+G0=${GAMEDIR:?}; cd "$G0" || { echo "PATCH_FAIL_MSG:Cannot open ports/${G0##*/}."; exit 1; }
+case $G0 in /*) case $0 in "$G0"/*) exec "$BASH" "./${0#"$G0"/}" "$@";; esac;; esac
+{ printf %s "${0##*/}" > /proc/$$/comm; } 2>/dev/null; GAMEDIR=.
+S="$GAMEDIR/setup"; GD="$GAMEDIR/gamedata"; W="$GD/.setup64"; I="$GAMEDIR/arm64"
 . "$S/setup.env"      # (the mono-arm64 route's: the il2cpp arm64-v8a player and its hashes, READY=.setup_done64)
 
 exec > >(tee -a "$GAMEDIR/patchlog.txt") 2>&1
@@ -41,10 +47,10 @@ fi
 echo "=== $(date) $PORT_TITLE setup ==="
 fail() { echo "PATCH_FAIL_MSG:$1"; echo "Setup failed: $1"; echo "Patching process failed!"; exit 1; }
 step() { echo; echo "== $(date +%H:%M:%S) $*"; }
-hook() {                                # the port's own step at a fixed point (setup/hooks/<name>.sh)
-  [ -f "$S/hooks/$1.sh" ] || return 0
+hook() {                                # the port's own step at a fixed point (setup/hooks/<name>)
+  [ -f "$S/hooks/$1" ] || return 0
   step "$PORT_TITLE: $1"
-  . "$S/hooks/$1.sh" || fail "The port's $1 step failed (see patchlog.txt)."
+  . "$S/hooks/$1" || fail "The port's $1 step failed (see patchlog.txt)."
 }
 lower() { echo "$1" | tr 'A-Z' 'a-z'; }
 free_mb() { df -Pm "$GD" | awk 'NR==2{print $4}'; }
@@ -77,7 +83,7 @@ else
     [ -n "$PY" ] || fail "The setup's Python is incomplete."
   fi
   export PYTHONPATH="$S" PYTHONDONTWRITEBYTECODE=1
-  pm() { (cd "$S" && "$PY" -m pmunity "$@"); }
+  pm() { "$PY" -m pmunity "$@"; }
 fi
 
 # ---- answers to the port's questions: kept from the first run, else PortMaster's patcher (<ID> in
@@ -135,6 +141,7 @@ find_any() {    # the port's data folder, else any Unity data folder
 # card did not keep, or a data folder that is gone before it was packed, start again from the game)
 if [ -f "$W/.step_game" ]; then
   D=$(cat "$W/.data" 2>/dev/null); V=$(cat "$W/.version" 2>/dev/null)
+  D=${D/#"$G0"\//./}                    # (a setup begun by an older release kept the absolute path)
   if [ -z "$D" ] || [ -z "$V" ] || { [ ! -d "$D" ] && [ ! -f "$W/.step_package" ]; }; then
     echo "the setup's notes of the game are incomplete (or the game's folder is gone): starting again from the game"
     rm -f "$W"/.step_*; rm -rf "$W/android"
