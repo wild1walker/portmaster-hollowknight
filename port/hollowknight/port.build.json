@@ -127,7 +127,8 @@
     "hk-pad-letters",
     "hk-render-size",
     "hk-unload",
-    "hk-text"
+    "hk-text",
+    "playmaker-delayedquiet"
    ],
    "video_shader": true,
    "swappy": "off",

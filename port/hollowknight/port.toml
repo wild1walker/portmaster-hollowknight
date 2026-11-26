@@ -112,7 +112,7 @@ mode = "on"
 # docs/android-data.md); data_path = true (files read or written at Application.dataPath);
 # name = the APK's, package (keep it: it names the PlayerPrefs file); args = more options
 [android_data]
-asmpatch = ["auto", "hk-blur", "hk-aspect", "hk-pad-letters", "hk-render-size", "hk-unload", "hk-text"]      # the default patches, the blur reduction ASMPATCH_HK_BLUR reads, the screen fit ASMPATCH_HK_ASPECT reads, the prompts' letters UA_PAD_LETTERS reads, the world's render size ASMPATCH_HK_RENDER_SIZE reads, the room-change unload ASMPATCH_HK_UNLOAD reads, the text size ASMPATCH_HK_TEXT reads (tools/asmpatch)
+asmpatch = ["auto", "hk-blur", "hk-aspect", "hk-pad-letters", "hk-render-size", "hk-unload", "hk-text", "playmaker-delayedquiet"]      # the default patches, PlayMaker's delayed-event test on a flag of each FSM (exact, 0.28 ms a frame of UnityMain in King's Pass), the blur reduction ASMPATCH_HK_BLUR reads, the screen fit ASMPATCH_HK_ASPECT reads, the prompts' letters UA_PAD_LETTERS reads, the world's render size ASMPATCH_HK_RENDER_SIZE reads, the room-change unload ASMPATCH_HK_UNLOAD reads, the text size ASMPATCH_HK_TEXT reads (tools/asmpatch)
 video_shader = true
 swappy = "off"
 streaming_assets = "both"
