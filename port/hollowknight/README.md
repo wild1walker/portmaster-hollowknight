@@ -51,8 +51,8 @@ both.
 
 ## Compile
 
-The port folder is made by portmaster-unity's `pmunity port new` from the port's settings,
-`port.toml`. On Linux or macOS with git, Docker and Python 3.11 or newer:
+The port folder is made by portmaster-unity's `pmu port new` from the port's settings,
+`port.toml`. On Linux or macOS with git and Docker (pmu runs in Docker: setup-rs/tools/pmu.sh):
 
 ```sh
 git clone --recurse-submodules https://github.com/wild1walker/portmaster-unity.git
@@ -60,8 +60,6 @@ cd portmaster-unity
 ARCH=arm64 runtime/build.sh                                 # ua_host, the 64-bit runtime (Docker)
 setup-rs/tools/build_pmu.sh tools/port/out/pmu               # the setup's tools, pmu, aarch64 (Docker)
 tools/asmpatch/build.sh                                     # asmpatch (.NET 8 SDK)
-python3 -m pip install -r convert/requirements.txt
-cd convert
-python3 -m pmunity port new hollowknight --out <port folder>   # reads <port folder>/port.toml
-DONORS=<donor folder> python3 -m pmunity port package <port folder>   # -> <port folder>/out/hollowknight.zip
+setup-rs/tools/pmu.sh port new hollowknight --out <port folder>   # reads <port folder>/port.toml
+DONORS=<donor folder> setup-rs/tools/pmu.sh port package <port folder>   # -> <port folder>/out/hollowknight.zip
 ```

@@ -277,13 +277,13 @@ Please don't attach game files, and don't ask for them. Logs from the port are f
 
 The port is made with [portmaster-unity](https://github.com/wild1walker/portmaster-unity):
 `port/hollowknight/port.toml` holds its settings, and everything else in `port/hollowknight/` was
-first generated from it by `pmunity port new`. The launcher (`Hollow Knight.sh`) and `setup/patchscript`
+first generated from it by `pmu port new`. The launcher (`Hollow Knight.sh`) and `setup/patchscript`
 are kept by hand since; regenerate into a scratch folder and copy only `port.env`,
 `setup/convert.json` and `port.build.json` back:
 
 ```bash
-cd portmaster-unity/convert
-python -m pmunity port new hollowknight --data <the GOG game folder> --out <this repo>/port/hollowknight
+cd portmaster-unity
+setup-rs/tools/pmu.sh port new hollowknight --data <the GOG game folder> --out <this repo>/port/hollowknight
 ```
 
 `port/hollowknight/package.sh` builds the release zip (set `PMUNITY` to a portmaster-unity
