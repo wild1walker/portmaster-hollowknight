@@ -85,6 +85,12 @@ sharp_names = "SDF|tmpro|Font Texture|light_effect"
 block = [6, 6]
 quality = "medium"
 mips = "keep"
+# the ASTC guide: each hard block's cheapest encoder effort that reaches medium's error, recorded on a PC from the
+# game's own files (pmu-dev astc-guide <Data> astc_guide_medium.bin --config <this config> --target medium; tier bytes
+# and checksums, no pixels). Levels it does not know (another build of the game) are searched at medium as before.
+# The textures step -72 % on the Mac (whole game), -30 % on the BattleXP G350 (sample), every texel 35.35 -> 35.40 dB
+# (portmaster-unity docs/setup-speed.md, "ASTC guides for every port")
+guide = "{setup}/astc_guide_medium.bin"
 [convert.settings]
 graphics_apis = [11]
 # the TextMeshPro atlases of the other languages (uncompressed: the two Chinese ones 16 MB each) and the CJK font files

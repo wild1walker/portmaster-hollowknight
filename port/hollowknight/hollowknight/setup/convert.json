@@ -27,7 +27,8 @@
    6
   ],
   "quality": "medium",
-  "mips": "keep"
+  "mips": "keep",
+  "guide": "{setup}/astc_guide_medium.bin"
  },
  "video": {
   "mode": "on"
